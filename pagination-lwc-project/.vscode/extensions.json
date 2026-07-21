@@ -1,0 +1,7 @@
+{
+    "recommendations": [
+        "salesforce.salesforcedx-vscode",
+        "dskiba.vscode-salesforce-lightning-snippets",
+        "chuckjonas.apex-pmd"
+    ]
+}

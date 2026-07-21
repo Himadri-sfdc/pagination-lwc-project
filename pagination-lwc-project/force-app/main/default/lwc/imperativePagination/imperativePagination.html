@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="Pagination Search RowAction" icon-name="standard:account">
+
+        <div class="slds-p-horizontal_small">
+            <lightning-input
+                label="Search"
+                placeholder="Search account by name..."
+                onchange={changeHandle}>
+            </lightning-input>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+
+        <lightning-datatable
+            key-field="Id"
+            data={accounts}
+            columns={columns}
+            hide-checkbox-column
+            onrowaction={onRowHandler}>
+        </lightning-datatable>
+
+        <template if:true={noRecordsFound}>
+            <div class="slds-align_absolute-center slds-p-around_medium">
+                No records found.
+            </div>
+        </template>
+
+        <div class="slds-grid slds-grid_align-spread slds-p-around_small">
+            <lightning-button
+                label="Previous"
+                disabled={disablePrevious}
+                onclick={PreviousHandler}>
+            </lightning-button>
+
+            <span class="slds-align_absolute-center">Page {pageNumber}</span>
+
+            <lightning-button
+                label="Next"
+                disabled={disableNext}
+                onclick={NextHandler}>
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+</template>
